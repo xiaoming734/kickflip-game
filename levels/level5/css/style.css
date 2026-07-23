@@ -1,0 +1,332 @@
+/* ============================================
+   第5关 · Eye-Poppin' — 聚光灯探秘样式
+   ============================================ */
+
+@import url('../../level1/css/style.css');
+
+/* --- 暗黑场景 --- */
+.dark-scene {
+  background: #1a1a2e;
+  color: #e0e0e0;
+}
+
+.dark-scene .bg-doodles {
+  opacity: 0.03;
+  color: #c4a1e0;
+}
+
+/* --- 暗色导航 --- */
+.dark-nav {
+  border-bottom-color: rgba(200,180,220,0.2);
+}
+
+.dark-nav .nav-back,
+.dark-nav .nav-song,
+.dark-nav .nav-member {
+  color: #b0a0c0;
+}
+
+.dark-nav .nav-back:hover { color: #c4a1e0; }
+
+/* --- 场景描述 --- */
+.pop-intro {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(200,180,220,0.2);
+  color: #c0b0d0;
+}
+
+.pop-intro strong {
+  color: #c4a1e0;
+}
+
+/* --- 黑暗房间 --- */
+.dark-room-wrapper {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 20px;
+}
+
+.dark-room {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  min-height: 320px;
+  background: #111122;
+  border: 2px solid rgba(200,180,220,0.25);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+/* --- 聚光灯遮罩 --- */
+.spotlight-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 30, 0.92);
+  pointer-events: none;
+  z-index: 10;
+  /* 初始位置 — JS 动态更新 */
+  mask-image: radial-gradient(circle 80px at 50% 50%, transparent 60px, black 80px);
+  -webkit-mask-image: radial-gradient(circle 80px at 50% 50%, transparent 60px, black 80px);
+  transition: mask-image 0.15s ease, -webkit-mask-image 0.15s ease;
+}
+
+/* --- 房间装饰（在黑暗中隐约可见） --- */
+.room-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.room-item {
+  position: absolute;
+  opacity: 0.25;
+  color: #9080a8;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.room-graffiti {
+  font-family: 'Bangers', cursive;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: #c4a1e0;
+  opacity: 0.2;
+  transform: rotate(-5deg);
+}
+
+/* --- 隐藏字母 --- */
+.hidden-letter {
+  position: absolute;
+  font-family: 'Bangers', 'JetBrains Mono', cursive;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #c4a1e0;
+  text-shadow: 0 0 20px rgba(196,161,224,0.6), 0 0 40px rgba(196,161,224,0.3);
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  user-select: none;
+  animation: letter-float 3s ease-in-out infinite;
+}
+
+.hidden-letter:nth-child(odd) {
+  animation-delay: -1.5s;
+}
+
+@keyframes letter-float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-6px); }
+}
+
+/* 当聚光灯照到时 */
+.hidden-letter.revealed {
+  opacity: 1;
+}
+
+/* 被收集后 */
+.hidden-letter.collected {
+  opacity: 0;
+  animation: letter-pop-collect 0.6s ease forwards;
+}
+
+@keyframes letter-pop-collect {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(2); color: #fff; text-shadow: 0 0 40px #fff; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+}
+
+/* --- 聚光灯提示 --- */
+.spotlight-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.spotlight-hint span {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(200,180,220,0.7);
+}
+
+.spotlight-hint .hint-sub {
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+
+/* --- 已找到字母栏 --- */
+.found-bar {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(200,180,220,0.2);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.found-label {
+  font-size: 0.8rem;
+  color: #b0a0c0;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.found-slots {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+}
+
+.found-slot {
+  width: 34px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(200,180,220,0.08);
+  border: 2px dashed rgba(200,180,220,0.25);
+  border-radius: var(--radius-sm);
+  font-family: 'Bangers', 'JetBrains Mono', cursive;
+  font-size: 1.1rem;
+  color: #9080a8;
+  transition: all 0.4s var(--ease-spring);
+}
+
+.found-slot.revealed {
+  border-style: solid;
+  border-color: #c4a1e0;
+  background: rgba(196,161,224,0.15);
+  color: #c4a1e0;
+  text-shadow: 0 0 8px rgba(196,161,224,0.4);
+  animation: letter-pop 0.4s var(--ease-spring);
+}
+
+.found-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #b0a0c0;
+  white-space: nowrap;
+}
+
+/* --- Pop 主题密码区 --- */
+.pop-code {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(200,180,220,0.2);
+}
+
+.pop-code .code-instruction {
+  color: #b0a0c0;
+}
+
+.pop-code .code-digit {
+  background: rgba(200,180,220,0.08);
+  border-color: rgba(200,180,220,0.25);
+  color: #e0d0f0;
+}
+
+.pop-code .code-digit:focus {
+  border-color: #c4a1e0;
+  box-shadow: 0 0 0 4px rgba(196,161,224,0.15);
+  background: rgba(200,180,220,0.12);
+}
+
+.pop-code .code-submit {
+  background: #c4a1e0;
+}
+
+.pop-code .code-submit:hover {
+  background: #b088d0;
+  box-shadow: 0 6px 20px rgba(196,161,224,0.35);
+}
+
+/* --- Pop 主题成功 --- */
+.pop-success {
+  border-color: #c4a1e0;
+  background: #1e1e35;
+  color: #e0d0f0;
+}
+
+.pop-success .success-title { color: #c4a1e0; }
+.pop-success .success-answer { color: #c4a1e0; }
+.pop-success .success-message { color: #c0b0d0; }
+.pop-success .success-detail { color: #9080a8; }
+.pop-success .success-flavor { color: #b0a0c0; }
+
+.pop-success .success-key {
+  border-color: #c4a1e0;
+  background: rgba(196,161,224,0.1);
+}
+.pop-success .success-key-code { color: #c4a1e0; }
+.pop-success .success-btn.primary {
+  background: #c4a1e0;
+  box-shadow: 0 4px 14px rgba(196,161,224,0.35);
+}
+.pop-success .success-btn.primary:hover {
+  background: #b088d0;
+}
+.pop-success .success-btn.secondary {
+  background: rgba(255,255,255,0.08);
+  color: #b0a0c0;
+}
+
+/* --- 响应式 --- */
+@media (max-width: 640px) {
+  .dark-room {
+    min-height: 260px;
+  }
+
+  .hidden-letter {
+    font-size: 1.6rem;
+  }
+
+  .spotlight-mask {
+    mask-image: radial-gradient(circle 55px at 50% 50%, transparent 40px, black 55px);
+    -webkit-mask-image: radial-gradient(circle 55px at 50% 50%, transparent 40px, black 55px);
+  }
+
+  .room-graffiti {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .dark-room {
+    min-height: 220px;
+  }
+
+  .hidden-letter {
+    font-size: 1.3rem;
+  }
+
+  .found-slot {
+    width: 28px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .dark-room {
+    cursor: crosshair;
+  }
+
+  .spotlight-mask {
+    mask-image: radial-gradient(circle 70px at 50% 50%, transparent 50px, black 70px);
+    -webkit-mask-image: radial-gradient(circle 70px at 50% 50%, transparent 50px, black 70px);
+  }
+}

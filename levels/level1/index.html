@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第1关 · Mama Said — KickFlip 解密手账</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Gaegu:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-doodles" aria-hidden="true">
+    <svg class="doodle doodle-star" viewBox="0 0 60 60"><path d="M30 5l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    <svg class="doodle doodle-heart" viewBox="0 0 50 45"><path d="M25 42l-2-2C10 28 3 22 3 14A11 11 0 0125 9a11 11 0 0122 5c0 8-7 14-20 26z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    <svg class="doodle doodle-skate" viewBox="0 0 120 40"><rect x="10" y="20" width="100" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="30" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="90" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    <svg class="doodle doodle-spiral" viewBox="0 0 50 50"><path d="M25 25m0-20a20 20 0 0117 7M25 25m-15 0a15 15 0 0113 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+  </div>
+
+  <div class="container">
+    <!-- 顶部导航 -->
+    <nav class="level-nav">
+      <a href="../../index.html" class="nav-back">
+        <span class="nav-arrow">←</span> 返回手账
+      </a>
+      <div class="nav-info">
+        <span class="nav-level-badge">第 1 关</span>
+        <span class="nav-song">🎵 Mama Said</span>
+      </div>
+      <div class="nav-member">
+        <span class="nav-member-emoji">🦊</span>
+        <span>계훈 Kyehoon</span>
+      </div>
+    </nav>
+
+    <!-- 成员照片卡 -->
+    <div class="member-card" style="--member-color:#ff6b35;--member-color-light:#ffe0d0;margin-bottom:18px;">
+      <div class="member-card-avatar">🦊</div>
+      <div class="member-card-info">
+        <span class="member-card-name">계훈</span>
+        <span class="member-card-name-en">Kyehoon · 李启训</span>
+        <span class="member-card-song">🎵 Mama Said</span>
+        <span class="member-card-birth">🎂 2004.09.16 · 队长</span>
+      </div>
+    </div>
+
+    <!-- 场景描述 -->
+    <div class="scene-intro">
+      <p>启训的练习生日记本被一把<strong>密码锁</strong>锁住了。</p>
+      <p>桌上有几样东西，仔细看看，也许能找到线索……</p>
+    </div>
+
+    <!-- 主谜题区 -->
+    <main class="puzzle-scene">
+
+      <!-- 线索1：歌词卡 -->
+      <div class="clue-item clue-lyric-card" id="clueLyric" tabindex="0" role="button" aria-label="歌词卡">
+        <div class="lyric-card-inner">
+          <div class="lyric-card-header">
+            <span class="lyric-card-icon">🎵</span>
+            <span class="lyric-card-label">TRACK 01</span>
+          </div>
+          <h2 class="lyric-title">
+            <span class="lyric-char" data-mark="true">M</span><span class="lyric-char" data-mark="true">A</span><span class="lyric-char" data-mark="true">M</span><span class="lyric-char" data-mark="true">A</span>
+            <span class="lyric-char">S</span><span class="lyric-char">A</span><span class="lyric-char">I</span><span class="lyric-char">D</span>
+          </h2>
+          <div class="lyric-divider"></div>
+          <div class="lyric-lines">
+            <p>Mama said, "Don't be afraid"</p>
+            <p>Mama said, "Go your own way"</p>
+            <p>Mama said, "You'll be okay"</p>
+            <p class="lyric-fade">Mama said, "Just flip it, kick it!"</p>
+          </div>
+          <div class="lyric-card-footer">
+            <span class="lyric-card-album">Flip it, Kick it! · 2025</span>
+            <span class="lyric-card-heart">♡</span>
+          </div>
+        </div>
+        <div class="clue-label">🎵 歌词卡</div>
+      </div>
+
+      <!-- 线索2：启训的日记本残页 -->
+      <div class="clue-item clue-journal" id="clueJournal" tabindex="0" role="button" aria-label="日记残页">
+        <div class="journal-paper">
+          <div class="journal-tear"></div>
+          <div class="journal-date">2024.12.28</div>
+          <p class="journal-text">
+           终于确定了——<br>
+           <span class="journal-highlight">明年</span>的一月，我们就要出道了。
+          </p>
+          <p class="journal-text">
+           练习了这么久，<br>
+           从 LOUD 到现在，已经过了三年……
+          </p>
+          <p class="journal-text journal-last">
+           妈妈说，<span class="journal-emphasis">记住你开始的地方</span>。<br>
+           我会的。<strong class="journal-year">2025</strong>년, 우리의 시작.
+          </p>
+          <div class="journal-doodle">🦊</div>
+        </div>
+        <div class="clue-label">📓 启训的日记</div>
+      </div>
+
+      <!-- 线索3：Mama的便签 -->
+      <div class="clue-item clue-sticky" id="clueSticky" tabindex="0" role="button" aria-label="Mama的便签">
+        <div class="sticky-note">
+          <div class="sticky-tape"></div>
+          <p class="sticky-text">
+            비밀번호는<br>
+            <span class="sticky-big">노래</span> + <span class="sticky-big">연도</span>
+          </p>
+          <p class="sticky-sub">（歌名 + 年份）</p>
+          <p class="sticky-initial">— 엄마 ✨</p>
+        </div>
+        <div class="clue-label">💛 Mama的便签</div>
+      </div>
+
+      <!-- 线索4：隐藏线索 — 桌面涂鸦（鼠标悬停才可见） -->
+      <div class="clue-item clue-hidden" id="clueHidden" tabindex="0" role="button" aria-label="桌面涂鸦">
+        <div class="hidden-doodle-area">
+          <div class="hidden-doodle-content">
+            <span class="hidden-doodle-text">앨범 타이틀의 첫 네 글자</span>
+            <span class="hidden-doodle-sub">（专辑标题曲的前四个字母）</span>
+          </div>
+          <div class="hidden-doodle-reveal">🔍 凑近看看……</div>
+        </div>
+      </div>
+
+      <!-- 密码锁 -->
+      <div class="code-section">
+        <div class="code-lock-icon">🔐</div>
+        <p class="code-instruction">请输入六位密码（字母 + 数字）</p>
+        <div class="code-input-row" id="codeInputRow">
+          <input type="text" class="code-digit" maxlength="1" data-index="0" aria-label="第1位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="1" aria-label="第2位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="2" aria-label="第3位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="3" aria-label="第4位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="4" aria-label="第5位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="5" aria-label="第6位" autocomplete="off">
+        </div>
+        <button class="code-submit" id="codeSubmit">
+          <span>解锁密码锁</span>
+        </button>
+        <p class="code-feedback" id="codeFeedback"></p>
+        <div class="code-hint-area" id="codeHintArea">
+          <p class="code-hint-text">💡 桌面上的每样东西都可以点击，仔细看看</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- 线索放大弹窗 -->
+    <div class="clue-overlay" id="clueOverlay">
+      <div class="clue-overlay-content" id="clueOverlayContent"></div>
+      <button class="clue-overlay-close" id="clueOverlayClose">✕</button>
+    </div>
+
+    <!-- 成功遮罩 -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-card">
+        <div class="success-sparkles">✨🎉✨</div>
+        <h2 class="success-title">密码正确！</h2>
+        <p class="success-message">
+          你解开了启训的日记本密码——<br>
+          <strong class="success-answer">MAMA25</strong><br>
+          <span class="success-detail">MAMA（Mama Said 的前四个字母）+ 25（2025出道年份）</span>
+        </p>
+        <div class="success-key">
+          <span class="success-key-label">🔑 下一关通行码</span>
+          <span class="success-key-code">FREEZE</span>
+        </div>
+        <p class="success-flavor">"Mama said, 记住你开始的地方。"</p>
+        <div class="success-buttons">
+          <a href="../../index.html" class="success-btn secondary">返回手账 📖</a>
+          <a href="../level2/index.html" class="success-btn primary">下一关 → 🐸</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/bgm.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // 初始化 BGM 播放器
+    document.addEventListener('DOMContentLoaded', () => {
+      initBGM({ song: 'Mama Said', artist: 'KickFlip' });
+    });
+  </script>
+</body>
+</html>

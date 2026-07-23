@@ -1,0 +1,372 @@
+/* ============================================
+   第4关 · My First Love Song — 音乐情书样式
+   ============================================ */
+
+@import url('../../level1/css/style.css');
+
+/* --- 恋爱场景 --- */
+.love-scene {
+  background: linear-gradient(180deg, #fef9f9 0%, #fdf5f6 30%, #fef8f9 100%);
+}
+
+.love-scene .bg-doodles {
+  opacity: 0.05;
+  color: #e8919e;
+}
+
+/* --- 场景描述 --- */
+.love-intro {
+  border-color: rgba(232,145,158,0.3);
+  background: rgba(255,255,255,0.8);
+}
+
+.love-intro strong {
+  color: #e8919e;
+}
+
+/* --- 乐谱 --- */
+.clue-sheet-music {
+  width: 100%;
+  max-width: 460px;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.clue-sheet-music:hover {
+  transform: translateY(-3px);
+}
+
+.sheet-paper {
+  background: #fffefb;
+  border: 1.5px solid #e8d8dc;
+  border-radius: 6px;
+  padding: 18px 16px 14px;
+  box-shadow:
+    0 3px 12px rgba(200,150,160,0.1),
+    0 1px 3px rgba(0,0,0,0.04);
+}
+
+.sheet-staff {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.sheet-title {
+  display: block;
+  font-family: var(--font-handwrite-en);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #c97a8b;
+}
+
+.sheet-subtitle {
+  display: block;
+  font-family: var(--font-handwrite-ko);
+  font-size: 0.8rem;
+  color: #c09098;
+  margin-top: 2px;
+}
+
+/* 五线谱 */
+.sheet-staff-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 0 8px;
+}
+
+.staff-line {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d8c8cc, #d8c8cc, #d8c8cc, transparent);
+}
+
+/* 音符行 */
+.sheet-notes-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.sheet-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.5rem;
+  color: #c97a8b;
+  transition: transform var(--duration-fast);
+}
+
+.sheet-note small {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #b08090;
+  margin-top: -2px;
+}
+
+.sheet-arrow {
+  font-size: 0.9rem;
+  color: #d0b8c0;
+}
+
+.sheet-footer {
+  text-align: right;
+  font-family: var(--font-handwrite-en);
+  font-size: 0.85rem;
+  color: #c09098;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid #f0e0e4;
+}
+
+/* --- 解码卡 --- */
+.clue-decoder {
+  width: 100%;
+  max-width: 380px;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  transform: rotate(1deg);
+}
+
+.clue-decoder:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.decoder-card {
+  background: linear-gradient(135deg, #fff5f6, #fff0f2, #fff5f6);
+  border: 1.5px solid #f0d0d8;
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.decoder-header {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #c97a8b;
+  margin-bottom: 10px;
+}
+
+.decoder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.decoder-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 4px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.dec-note {
+  font-weight: 600;
+  color: #c97a8b;
+}
+
+.dec-arrow {
+  color: #d0b8c0;
+  font-size: 0.7rem;
+}
+
+.dec-letter {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: #e8919e;
+  font-size: 0.95rem;
+}
+
+.decoder-hint {
+  text-align: center;
+  font-size: 0.65rem;
+  color: #c0a0a8;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* --- 音符卡交互区 --- */
+.note-cards-area {
+  width: 100%;
+  max-width: 460px;
+}
+
+.note-cards-title {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #c97a8b;
+  margin-bottom: 12px;
+}
+
+.note-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.note-card {
+  background: white;
+  border: 2px solid #f0d0d8;
+  border-radius: var(--radius-md);
+  padding: 16px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+.note-card:hover {
+  border-color: #e8919e;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(232,145,158,0.2);
+}
+
+.note-card:active {
+  transform: scale(0.95);
+}
+
+.note-card.used {
+  background: #fff0f2;
+  border-color: #e8919e;
+  pointer-events: none;
+}
+
+.note-card.used::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 0.7rem;
+  color: #e8919e;
+  font-weight: 700;
+}
+
+.note-card.wrong-flash {
+  border-color: #e74c3c;
+  background: #fff5f5;
+  animation: shake 0.5s ease;
+}
+
+.note-card-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.note-card-name {
+  display: block;
+  font-size: 0.75rem;
+  color: #c97a8b;
+  font-weight: 600;
+}
+
+/* --- 爱情主题翻译栏 --- */
+.love-bar {
+  border-color: rgba(232,145,158,0.3);
+  background: rgba(255,255,255,0.8);
+}
+
+.love-bar .t-letter.revealed {
+  border-color: #e8919e;
+  background: #fff0f2;
+  color: #e8919e;
+  box-shadow: 0 0 10px rgba(232,145,158,0.15);
+}
+
+/* --- 爱情主题密码区 --- */
+.love-code {
+  border-color: rgba(232,145,158,0.3);
+}
+
+.love-code .code-submit {
+  background: linear-gradient(135deg, #e8919e, #d47888);
+}
+
+.love-code .code-submit:hover {
+  background: linear-gradient(135deg, #d47888, #c06070);
+  box-shadow: 0 6px 20px rgba(232,145,158,0.35);
+}
+
+/* --- 爱情主题成功 --- */
+.love-success {
+  border-color: #e8919e;
+}
+
+.love-success .success-title {
+  color: #e8919e;
+}
+
+.love-success .success-answer {
+  color: #e8919e;
+}
+
+.love-success .success-key {
+  border-color: #e8919e;
+  background: #fff0f2;
+}
+
+.love-success .success-key-code {
+  color: #e8919e;
+}
+
+.love-success .success-btn.primary {
+  background: #e8919e;
+  box-shadow: 0 4px 14px rgba(232,145,158,0.35);
+}
+
+.love-success .success-btn.primary:hover {
+  background: #d47888;
+  box-shadow: 0 6px 20px rgba(232,145,158,0.45);
+}
+
+/* --- 响应式 --- */
+@media (max-width: 640px) {
+  .sheet-notes-row {
+    gap: 3px;
+  }
+
+  .sheet-note {
+    font-size: 1.2rem;
+  }
+
+  .note-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .note-card {
+    padding: 12px 6px;
+  }
+
+  .note-card-icon {
+    font-size: 1.5rem;
+  }
+
+  .decoder-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .decoder-item {
+    font-size: 0.7rem;
+    padding: 3px 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .note-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

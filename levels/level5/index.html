@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第5关 · Eye-Poppin' — KickFlip 解密手账</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Gaegu:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-scene">
+  <div class="container">
+    <!-- 导航 -->
+    <nav class="level-nav dark-nav">
+      <a href="../../index.html" class="nav-back"><span class="nav-arrow">←</span> 返回手账</a>
+      <div class="nav-info">
+        <span class="nav-level-badge" style="background:#c4a1e0;">第 5 关</span>
+        <span class="nav-song">🎵 Eye-Poppin'</span>
+      </div>
+      <div class="nav-member">
+        <span class="nav-member-emoji">🐱</span>
+        <span>케이주 Keiju</span>
+      </div>
+    </nav>
+
+    <!-- 成员照片卡 -->
+    <div class="member-card" style="--member-color:#c4a1e0;--member-color-light:#f0e4f8;margin-bottom:10px;">
+      <div class="member-card-avatar">🐱</div>
+      <div class="member-card-info">
+        <span class="member-card-name">케이주</span>
+        <span class="member-card-name-en">Keiju · 冈本佳树</span>
+        <span class="member-card-song">🎵 Eye-Poppin'</span>
+        <span class="member-card-birth">🎂 2006.10.04 · Dance</span>
+      </div>
+    </div>
+
+    <!-- 场景说明 -->
+    <div class="scene-intro pop-intro">
+      <p>Keiju 把密码藏在了<strong>黑暗的房间里</strong>——</p>
+      <p>用你的<strong>目光</strong>（鼠标/手指）当手电筒，找出隐藏的字母！</p>
+    </div>
+
+    <!-- 黑暗房间 -->
+    <div class="dark-room-wrapper">
+      <div class="dark-room" id="darkRoom">
+        <!-- 遮罩层（带聚光灯效果） -->
+        <div class="spotlight-mask" id="spotlightMask"></div>
+
+        <!-- 房间内的装饰（在黑暗中隐约可见） -->
+        <div class="room-decor">
+          <span class="room-item room-poster" style="top:8%;left:12%;">🎸</span>
+          <span class="room-item room-clock" style="top:6%;right:20%;">🕐</span>
+          <span class="room-item room-speaker" style="bottom:22%;left:8%;">🔊</span>
+          <span class="room-item room-star" style="top:40%;right:10%;">⭐</span>
+          <span class="room-item room-cat" style="bottom:35%;right:6%;">🐱</span>
+          <span class="room-item room-graffiti" style="top:50%;left:5%;">EYE-POPPIN'!</span>
+        </div>
+
+        <!-- 6 个隐藏字母 -->
+        <div class="hidden-letter" id="hl0" data-letter="P" data-found="false" style="top:12%;left:45%;">P</div>
+        <div class="hidden-letter" id="hl1" data-letter="O" data-found="false" style="top:30%;left:70%;">O</div>
+        <div class="hidden-letter" id="hl2" data-letter="P" data-found="false" style="top:55%;left:25%;">P</div>
+        <div class="hidden-letter" id="hl3" data-letter="P" data-found="false" style="top:20%;left:15%;">P</div>
+        <div class="hidden-letter" id="hl4" data-letter="I" data-found="false" style="top:65%;left:60%;">I</div>
+        <div class="hidden-letter" id="hl5" data-letter="N" data-found="false" style="top:75%;left:40%;">N</div>
+
+        <!-- 光标提示 -->
+        <div class="spotlight-hint" id="spotlightHint">
+          <span>👆 移动鼠标或手指来照亮房间</span>
+          <span class="hint-sub">找到 6 个隐藏的字母</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 找到的字母栏 -->
+    <div class="found-bar" id="foundBar">
+      <span class="found-label">🔦 已发现：</span>
+      <div class="found-slots">
+        <span class="found-slot" data-pos="0">_</span>
+        <span class="found-slot" data-pos="1">_</span>
+        <span class="found-slot" data-pos="2">_</span>
+        <span class="found-slot" data-pos="3">_</span>
+        <span class="found-slot" data-pos="4">_</span>
+        <span class="found-slot" data-pos="5">_</span>
+      </div>
+      <span class="found-count" id="foundCount">0/6</span>
+    </div>
+
+    <!-- 密码锁 -->
+    <div class="code-section pop-code">
+      <div class="code-lock-icon">👁️</div>
+      <p class="code-instruction">找到全部字母后，输入这个六位密码</p>
+      <div class="code-input-row" id="codeInputRow">
+        <input type="text" class="code-digit" maxlength="1" data-index="0" aria-label="第1位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="1" aria-label="第2位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="2" aria-label="第3位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="3" aria-label="第4位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="4" aria-label="第5位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="5" aria-label="第6位" autocomplete="off">
+      </div>
+      <button class="code-submit" id="codeSubmit"><span>确认 👁️</span></button>
+      <p class="code-feedback" id="codeFeedback"></p>
+      <div class="code-hint-area" id="codeHintArea">
+        <p class="code-hint-text">🔦 在黑暗房间中移动光标，照亮隐藏的字母。找到全部 6 个！</p>
+      </div>
+    </div>
+
+    <!-- 成功遮罩 -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-card pop-success">
+        <div class="success-sparkles">👁️🎸👁️</div>
+        <h2 class="success-title">全部找到了！</h2>
+        <p class="success-message">
+          你用敏锐的目光找到了所有隐藏字母——<br>
+          <strong class="success-answer">POPPIN</strong><br>
+          <span class="success-detail">Eye-Poppin'! 你成功引起了 Keiju 的注意 🐱</span>
+        </p>
+        <div class="success-key">
+          <span class="success-key-label">🔑 下一关通行码</span>
+          <span class="success-key-code">TOMOROW</span>
+        </div>
+        <p class="success-flavor">"눈에 거슬리고 싶어 — 我想成为你眼中最耀眼的那一个。"</p>
+        <div class="success-buttons">
+          <a href="../../index.html" class="success-btn secondary">返回手账 📖</a>
+          <a href="../level6/index.html" class="success-btn primary">下一关 → 🐰</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/bgm.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initBGM({ song: "Eye-Poppin'", artist: 'KickFlip' });
+    });
+  </script>
+</body>
+</html>

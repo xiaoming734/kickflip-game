@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3关 · FREEZE — KickFlip 解密手账</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Gaegu:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="frozen-scene">
+  <!-- 冰冻覆盖层 -->
+  <div class="frost-overlay" id="frostOverlay"></div>
+
+  <!-- 冰晶粒子 -->
+  <div class="ice-particles" id="iceParticles" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- 导航 -->
+    <nav class="level-nav">
+      <a href="../../index.html" class="nav-back"><span class="nav-arrow">←</span> 返回手账</a>
+      <div class="nav-info">
+        <span class="nav-level-badge">第 3 关</span>
+        <span class="nav-song">🎵 FREEZE</span>
+      </div>
+      <div class="nav-member">
+        <span class="nav-member-emoji">🐹</span>
+        <span>주왕 Juwang</span>
+      </div>
+    </nav>
+
+    <!-- 成员照片卡 -->
+    <div class="member-card" style="--member-color:#7ec8e3;--member-color-light:#d8eff8;margin-bottom:14px;">
+      <div class="member-card-avatar">🐹</div>
+      <div class="member-card-info">
+        <span class="member-card-name">주왕</span>
+        <span class="member-card-name-en">Juwang · 张主汪</span>
+        <span class="member-card-song">🎵 FREEZE</span>
+        <span class="member-card-birth">🎂 2006.05.02 · 主唱</span>
+      </div>
+    </div>
+
+    <!-- 温度计 + 场景说明 -->
+    <div class="freeze-status-bar">
+      <div class="thermometer">
+        <div class="thermo-track">
+          <div class="thermo-fill" id="thermoFill" style="height:0%;"></div>
+        </div>
+        <span class="thermo-label" id="thermoLabel">0%</span>
+      </div>
+      <div class="freeze-message">
+        <p id="freezeMsg">❄️ 一切都冻住了……<br>找到房间里的<strong>暖源</strong>，融化冰层！</p>
+      </div>
+    </div>
+
+    <!-- 冰冻场景 — 6个暖源 -->
+    <main class="frozen-room" id="frozenRoom">
+      <!-- 暖源按发现顺序对应 T-H-A-W-E-D -->
+
+      <!-- 暖源1: 冰层下的拍立得 → T -->
+      <div class="warm-spot" id="spot1" data-letter="T" data-order="0" tabindex="0" role="button" aria-label="冰层下的拍立得">
+        <div class="ice-shell">
+          <div class="ice-crack"></div>
+          <div class="ice-glint"></div>
+          <div class="spot-content">
+            <span class="spot-emoji">📸</span>
+            <span class="spot-hint">冰层下好像有东西…</span>
+          </div>
+        </div>
+        <div class="spot-glow"></div>
+      </div>
+
+      <!-- 暖源2: 热巧克力杯 → H -->
+      <div class="warm-spot" id="spot2" data-letter="H" data-order="1" tabindex="0" role="button" aria-label="热巧克力">
+        <div class="ice-shell">
+          <div class="ice-crack"></div>
+          <div class="ice-glint"></div>
+          <div class="spot-content">
+            <span class="spot-emoji">☕</span>
+            <span class="spot-hint">一杯热饮冒着蒸汽…</span>
+          </div>
+        </div>
+        <div class="spot-glow"></div>
+      </div>
+
+      <!-- 暖源3: 日历 → A -->
+      <div class="warm-spot" id="spot3" data-letter="A" data-order="2" tabindex="0" role="button" aria-label="日历">
+        <div class="ice-shell">
+          <div class="ice-crack"></div>
+          <div class="ice-glint"></div>
+          <div class="spot-content">
+            <span class="spot-emoji">📅</span>
+            <span class="spot-hint">日历的五月被圈起来了…</span>
+          </div>
+        </div>
+        <div class="spot-glow"></div>
+      </div>
+
+      <!-- 暖源4: 镜子上的手印 → W -->
+      <div class="warm-spot" id="spot4" data-letter="W" data-order="3" tabindex="0" role="button" aria-label="镜子上的手印">
+        <div class="ice-shell">
+          <div class="ice-crack"></div>
+          <div class="ice-glint"></div>
+          <div class="spot-content">
+            <span class="spot-emoji">🪞</span>
+            <span class="spot-hint">镜子上有一个模糊的手印…</span>
+          </div>
+        </div>
+        <div class="spot-glow"></div>
+      </div>
+
+      <!-- 暖源5: FREEZE 歌词纸条 → E -->
+      <div class="warm-spot" id="spot5" data-letter="E" data-order="4" tabindex="0" role="button" aria-label="歌词纸条">
+        <div class="ice-shell">
+          <div class="ice-crack"></div>
+          <div class="ice-glint"></div>
+          <div class="spot-content">
+            <span class="spot-emoji">📝</span>
+            <span class="spot-hint">一张被冰封的歌词纸…</span>
+          </div>
+        </div>
+        <div class="spot-glow"></div>
+      </div>
+
+      <!-- 暖源6: 隐藏的兔子 → D -->
+      <div class="warm-spot spot-hidden" id="spot6" data-letter="D" data-order="5" tabindex="0" role="button" aria-label="冰层深处的兔子">
+        <div class="ice-shell">
+          <div class="ice-crack"></div>
+          <div class="ice-glint"></div>
+          <div class="spot-content">
+            <span class="spot-emoji">🐰</span>
+            <span class="spot-hint">冰层深处…一只小兔子？</span>
+          </div>
+        </div>
+        <div class="spot-glow"></div>
+      </div>
+    </main>
+
+    <!-- 融化后显示的字母槽 -->
+    <div class="melted-letters" id="meltedLetters">
+      <span class="melt-label">🔤 融化出的字母：</span>
+      <div class="melt-slots">
+        <span class="melt-slot" data-pos="0">_</span>
+        <span class="melt-slot" data-pos="1">_</span>
+        <span class="melt-slot" data-pos="2">_</span>
+        <span class="melt-slot" data-pos="3">_</span>
+        <span class="melt-slot" data-pos="4">_</span>
+        <span class="melt-slot" data-pos="5">_</span>
+      </div>
+    </div>
+
+    <!-- 密码锁 -->
+    <div class="code-section" id="codeSection">
+      <div class="code-lock-icon">🔐</div>
+      <p class="code-instruction">找到所有暖源后，输入融化出的六位字母</p>
+      <div class="code-input-row" id="codeInputRow">
+        <input type="text" class="code-digit" maxlength="1" data-index="0" aria-label="第1位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="1" aria-label="第2位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="2" aria-label="第3位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="3" aria-label="第4位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="4" aria-label="第5位" autocomplete="off">
+        <input type="text" class="code-digit" maxlength="1" data-index="5" aria-label="第6位" autocomplete="off">
+      </div>
+      <button class="code-submit" id="codeSubmit"><span>解锁 ❄️</span></button>
+      <p class="code-feedback" id="codeFeedback"></p>
+      <div class="code-hint-area" id="codeHintArea">
+        <p class="code-hint-text">🔥 点击房间里发光的暖源来融化冰层，找到隐藏的字母</p>
+      </div>
+    </div>
+
+    <!-- 暖源弹窗 -->
+    <div class="clue-overlay" id="clueOverlay">
+      <div class="clue-overlay-content" id="clueOverlayContent"></div>
+      <button class="clue-overlay-close" id="clueOverlayClose">✕</button>
+    </div>
+
+    <!-- 成功遮罩 -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-card">
+        <div class="success-sparkles">✨🔥✨</div>
+        <h2 class="success-title">冰层融化！</h2>
+        <p class="success-message">
+          你用温暖融化了所有的冰——<br>
+          <strong class="success-answer">THAWED</strong><br>
+          <span class="success-detail">T·H·A·W·E·D — "解冻了" 🫠</span>
+        </p>
+        <div class="success-key">
+          <span class="success-key-label">🔑 下一关通行码</span>
+          <span class="success-key-code">LOVE25</span>
+        </div>
+        <p class="success-flavor">"얼어붙은 마음을 녹여줘 — 把我冻结的心融化吧。"</p>
+        <div class="success-buttons">
+          <a href="../../index.html" class="success-btn secondary">返回手账 📖</a>
+          <a href="../level4/index.html" class="success-btn primary">下一关 → 🐺</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/bgm.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initBGM({ song: 'FREEZE', artist: 'KickFlip' });
+    });
+  </script>
+</body>
+</html>

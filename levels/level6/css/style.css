@@ -1,0 +1,199 @@
+/* ============================================
+   第6关 · See You on Tomorrow — 时钟墙样式
+   ============================================ */
+
+@import url('../../level1/css/style.css');
+
+/* --- 黎明场景 --- */
+.dawn-scene {
+  background: linear-gradient(180deg, #fdf8f0 0%, #faf3e6 30%, #fef9f4 100%);
+}
+
+.dawn-scene .bg-doodles { opacity: 0.04; color: #ffb347; }
+
+.dawn-nav { border-bottom-color: rgba(255,179,71,0.25); }
+
+.dawn-intro {
+  border-color: rgba(255,179,71,0.25);
+  background: rgba(255,255,255,0.7);
+}
+.dawn-intro strong { color: #e89820; }
+
+/* --- 时钟墙 --- */
+.clock-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.clock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 钟面 */
+.clock-face {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #fdf8f0;
+  border: 3px solid #c8a878;
+  position: relative;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.06),
+    0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* 雾气层 */
+.clock-frost {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(230,220,200,0.7);
+  backdrop-filter: blur(3px);
+  z-index: 5;
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clock-frost::after {
+  content: '💧';
+  font-size: 1.2rem;
+  opacity: 0.6;
+  animation: drip 2s ease-in-out infinite;
+}
+
+@keyframes drip {
+  0%,100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(2px); opacity: 0.8; }
+}
+
+.clock-frost.wiped {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 钟面数字 */
+.clock-numbers {
+  position: absolute;
+  inset: 6px;
+}
+
+.clock-numbers span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.55rem;
+  color: #a08060;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 时针 */
+.clock-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 3px;
+  background: #5a4030;
+  border-radius: 2px;
+  transform-origin: bottom center;
+  z-index: 3;
+}
+
+.clock-hand.hour-12 { height: 32px; transform: translateX(-50%) rotate(0deg); }
+.clock-hand.hour-1  { height: 32px; transform: translateX(-50%) rotate(30deg); }
+.clock-hand.hour-3  { height: 32px; transform: translateX(-50%) rotate(90deg); }
+.clock-hand.hour-6  { height: 32px; transform: translateX(-50%) rotate(180deg); }
+
+/* 钟心 */
+.clock-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 8px; height: 8px;
+  background: #5a4030;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+/* 钟位编号 */
+.clock-pos {
+  font-size: 0.8rem;
+  color: #b89860;
+  font-weight: 600;
+}
+
+/* --- 提示卡 --- */
+.dawn-note {
+  background: rgba(255,255,255,0.8);
+  border: 1.5px solid rgba(200,168,120,0.3);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  text-align: center;
+  cursor: pointer;
+  max-width: 360px;
+  width: 100%;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+.dawn-note strong { color: #e89820; }
+.dawn-note-sub { font-size: 0.75rem; color: #b89860; }
+.dawn-note-hint { font-size: 0.75rem; color: #c8a878; text-align: right; font-style: italic; }
+
+/* --- 读数栏 --- */
+.dawn-bar {
+  border-color: rgba(255,179,71,0.25);
+}
+.dawn-bar .found-slot.revealed {
+  border-color: #ffb347;
+  background: #fff8ee;
+  color: #e89820;
+}
+
+/* --- 密码区 --- */
+.dawn-code {
+  border-color: rgba(255,179,71,0.25);
+}
+.dawn-code .code-digit:focus {
+  border-color: #ffb347;
+  box-shadow: 0 0 0 4px rgba(255,179,71,0.15);
+}
+.dawn-code .code-submit {
+  background: #ffb347;
+}
+.dawn-code .code-submit:hover {
+  background: #e89820;
+  box-shadow: 0 6px 20px rgba(255,179,71,0.35);
+}
+
+/* --- 成功 --- */
+.dawn-success { border-color: #ffb347; }
+.dawn-success .success-title { color: #e89820; }
+.dawn-success .success-answer { color: #e89820; }
+.dawn-success .success-key { border-color: #ffb347; background: #fff8ee; }
+.dawn-success .success-key-code { color: #e89820; }
+.dawn-success .success-btn.primary { background: #ffb347; box-shadow: 0 4px 14px rgba(255,179,71,0.35); }
+.dawn-success .success-btn.primary:hover { background: #e89820; }
+
+/* --- 响应式 --- */
+@media (max-width: 640px) {
+  .clock-wall { gap: 14px; }
+  .clock-face { width: 90px; height: 90px; }
+  .clock-hand.hour-12,.clock-hand.hour-1,.clock-hand.hour-3,.clock-hand.hour-6 { height: 26px; }
+  .clock-numbers span { font-size: 0.48rem; }
+}
+
+@media (max-width: 380px) {
+  .clock-wall { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .clock-face { width: 80px; height: 80px; }
+}

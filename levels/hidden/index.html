@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隐藏关卡 · Secret Nightmare — KickFlip 解密手账</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Gaegu:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dream-scene">
+  <!-- 星星背景 -->
+  <div class="stars-container" id="starsContainer" aria-hidden="true"></div>
+
+  <div class="container">
+    <nav class="level-nav dream-nav">
+      <a href="../../index.html" class="nav-back"><span class="nav-arrow">←</span> 返回手账</a>
+      <div class="nav-info">
+        <span class="nav-level-badge dream-badge">🌟 隐藏关卡</span>
+        <span class="nav-song">🎵 Secret Nightmare</span>
+      </div>
+      <div class="nav-member">
+        <span class="nav-member-emoji">🐻</span>
+        <span>아마루 Amaru</span>
+      </div>
+    </nav>
+
+    <!-- 成员卡 -->
+    <div class="member-card dream-member" style="--member-color:#7b68ae;--member-color-light:#e8e0f0;margin-bottom:10px;">
+      <div class="member-card-avatar">🐻</div>
+      <div class="member-card-info">
+        <span class="member-card-name">아마루</span>
+        <span class="member-card-name-en">Amaru · 満行亜丸</span>
+        <span class="member-card-song">🎵 Secret Nightmare</span>
+        <span class="member-card-birth">🎂 2005.10.21 · Vocal & Rap</span>
+      </div>
+    </div>
+
+    <!-- 场景描述 -->
+    <div class="scene-intro dream-intro">
+      <p>在完成所有谜题之后，你发现了一扇<strong>隐藏的门</strong>——</p>
+      <p>Amaru 在梦境中留下了他的讯息。抓住漂流的<strong>梦之碎片</strong>，聆听他想说的话。</p>
+    </div>
+
+    <main class="puzzle-scene">
+      <!-- 梦境空间 -->
+      <div class="dream-space" id="dreamSpace">
+        <!-- 6个梦境碎片（浮动的发光球体） -->
+        <div class="dream-fragment" id="frag0" data-letter="H" data-order="0">
+          <div class="fragment-glow"></div>
+          <span class="fragment-icon">✨</span>
+        </div>
+        <div class="dream-fragment" id="frag1" data-letter="O" data-order="1">
+          <div class="fragment-glow"></div>
+          <span class="fragment-icon">💫</span>
+        </div>
+        <div class="dream-fragment" id="frag2" data-letter="L" data-order="2">
+          <div class="fragment-glow"></div>
+          <span class="fragment-icon">⭐</span>
+        </div>
+        <div class="dream-fragment" id="frag3" data-letter="D" data-order="3">
+          <div class="fragment-glow"></div>
+          <span class="fragment-icon">🌟</span>
+        </div>
+        <div class="dream-fragment" id="frag4" data-letter="O" data-order="4">
+          <div class="fragment-glow"></div>
+          <span class="fragment-icon">✨</span>
+        </div>
+        <div class="dream-fragment" id="frag5" data-letter="N" data-order="5">
+          <div class="fragment-glow"></div>
+          <span class="fragment-icon">💫</span>
+        </div>
+
+        <!-- 提示文字 -->
+        <div class="dream-hint" id="dreamHint">
+          <p>触摸漂流的光芒……</p>
+          <p class="dream-hint-sub">catch the dream fragments</p>
+        </div>
+      </div>
+
+      <!-- Amaru 的梦境日记 -->
+      <div class="dream-journal" id="dreamJournal">
+        <div class="journal-cover">📔 Amaru 的梦境日记</div>
+        <div class="journal-letters" id="journalLetters">
+          <span class="j-letter" data-pos="0">_</span>
+          <span class="j-letter" data-pos="1">_</span>
+          <span class="j-letter" data-pos="2">_</span>
+          <span class="j-letter" data-pos="3">_</span>
+          <span class="j-letter" data-pos="4">_</span>
+          <span class="j-letter" data-pos="5">_</span>
+        </div>
+        <span class="journal-count" id="journalCount">0/6 碎片收集</span>
+      </div>
+
+      <!-- 密码锁 -->
+      <div class="code-section dream-code">
+        <div class="code-lock-icon">🌙</div>
+        <p class="code-instruction">收集全部梦境碎片后，拼出的单词就是密码</p>
+        <div class="code-input-row" id="codeInputRow">
+          <input type="text" class="code-digit" maxlength="1" data-index="0" aria-label="第1位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="1" aria-label="第2位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="2" aria-label="第3位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="3" aria-label="第4位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="4" aria-label="第5位" autocomplete="off">
+          <input type="text" class="code-digit" maxlength="1" data-index="5" aria-label="第6位" autocomplete="off">
+        </div>
+        <button class="code-submit" id="codeSubmit"><span>唤醒 Amaru 🌙</span></button>
+        <p class="code-feedback" id="codeFeedback"></p>
+        <div class="code-hint-area" id="codeHintArea">
+          <p class="code-hint-text">💫 点击星空中漂浮的光点，收集 Amaru 的梦境碎片</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- 成功遮罩 -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-card dream-success-card">
+        <div class="success-sparkles">🌟🐻🌟</div>
+        <h2 class="success-title">你收到了 Amaru 的讯息</h2>
+        <p class="success-message">
+          梦境碎片拼成了一个单词——<br>
+          <strong class="success-answer">HOLDON</strong><br>
+          <span class="success-detail">"再等等我 —— Amaru"</span>
+        </p>
+        <div class="dream-message">
+          <p>"괜찮아, 곧 돌아올게."</p>
+          <p>— 我没关系，很快就会回来。</p>
+        </div>
+        <p class="success-flavor">Secret Nightmare 终会过去，黎明就在前方。WeFlip 会一直等着你。🐻💜</p>
+        <div class="success-buttons">
+          <a href="../../index.html" class="success-btn primary" style="background:#7b68ae;box-shadow:0 4px 14px rgba(123,104,174,0.35);">返回手账 📖</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/bgm.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initBGM({ song: 'Secret Nightmare', artist: 'KickFlip' });
+    });
+  </script>
+</body>
+</html>

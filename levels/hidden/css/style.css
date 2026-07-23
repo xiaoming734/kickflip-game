@@ -1,0 +1,346 @@
+/* ============================================
+   隐藏关卡 · Secret Nightmare — 梦境碎片样式
+   ============================================ */
+
+@import url('../../level1/css/style.css');
+
+/* --- 梦境场景 --- */
+.dream-scene {
+  background: linear-gradient(180deg, #1a1a3e 0%, #1e1848 30%, #1a1a3e 60%, #221c50 100%);
+  color: #d0c8e8;
+  min-height: 100vh;
+}
+
+/* --- 星星背景 --- */
+.stars-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star-dot {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* --- 梦境导航 --- */
+.dream-nav { border-bottom-color: rgba(160,140,200,0.25); }
+.dream-nav .nav-back,
+.dream-nav .nav-song,
+.dream-nav .nav-member { color: #a098c8; }
+.dream-nav .nav-back:hover { color: #b8a8e8; }
+
+.dream-badge {
+  background: linear-gradient(135deg, #7b68ae, #9678d0) !important;
+}
+
+/* --- 场景描述 --- */
+.dream-intro {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(160,140,200,0.2);
+  color: #a098c8;
+}
+.dream-intro strong { color: #b8a8e8; }
+
+/* --- 成员卡 --- */
+.dream-member {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(160,140,200,0.2);
+}
+.dream-member .member-card-name,
+.dream-member .member-card-name-en,
+.dream-member .member-card-song { color: #c8b8e8; }
+.dream-member .member-card-birth { color: #9080b0; }
+
+/* --- 梦境空间 --- */
+.dream-space {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  max-height: 420px;
+  margin: 0 auto;
+  background: radial-gradient(ellipse at center, rgba(100,80,160,0.15) 0%, transparent 70%);
+  border: 1.5px solid rgba(160,140,200,0.15);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* --- 梦境碎片 --- */
+.dream-fragment {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s var(--ease-out);
+  z-index: 2;
+}
+
+.dream-fragment:hover {
+  transform: scale(1.2);
+  z-index: 3;
+}
+
+.dream-fragment:active {
+  transform: scale(0.9);
+}
+
+/* 初始随机位置 */
+#frag0 { top: 12%; left: 20%; animation: floatA 4s ease-in-out infinite; }
+#frag1 { top: 25%; left: 65%; animation: floatB 5s ease-in-out infinite; }
+#frag2 { top: 55%; left: 15%; animation: floatC 4.5s ease-in-out infinite; }
+#frag3 { top: 40%; left: 48%; animation: floatA 5.5s ease-in-out infinite; }
+#frag4 { top: 68%; left: 60%; animation: floatB 4.2s ease-in-out infinite; }
+#frag5 { top: 72%; left: 28%; animation: floatC 5.8s ease-in-out infinite; }
+
+@keyframes floatA {
+  0%,100% { transform: translate(0,0); }
+  25% { transform: translate(8px,-10px); }
+  50% { transform: translate(-4px,-18px); }
+  75% { transform: translate(-10px,-6px); }
+}
+
+@keyframes floatB {
+  0%,100% { transform: translate(0,0); }
+  33% { transform: translate(-8px,-14px); }
+  66% { transform: translate(6px,-8px); }
+}
+
+@keyframes floatC {
+  0%,100% { transform: translate(0,0); }
+  25% { transform: translate(10px,-6px); }
+  50% { transform: translate(2px,-16px); }
+  75% { transform: translate(-6px,-10px); }
+}
+
+/* 发光效果 */
+.fragment-glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180,150,220,0.5) 0%, rgba(150,120,200,0.2) 40%, transparent 70%);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.fragment-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.4rem;
+}
+
+/* 收集后 */
+.dream-fragment.caught {
+  pointer-events: none;
+  animation: catch-pop 0.6s ease forwards !important;
+}
+
+.dream-fragment.caught .fragment-glow {
+  animation: glow-burst 0.6s ease forwards;
+}
+
+@keyframes catch-pop {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(2); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes glow-burst {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3); }
+}
+
+/* 碎片被收集后显示字母 */
+.fragment-letter-pop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #c8b0f0;
+  text-shadow: 0 0 15px rgba(180,150,220,0.8);
+  pointer-events: none;
+  animation: letter-rise 1.2s ease forwards;
+  z-index: 10;
+}
+
+@keyframes letter-rise {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -200%) scale(1.5); opacity: 0; }
+}
+
+/* --- 提示 --- */
+.dream-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dream-hint p {
+  font-size: 0.85rem;
+  color: rgba(180,160,210,0.7);
+  margin: 0;
+}
+
+.dream-hint-sub {
+  font-size: 0.7rem !important;
+  opacity: 0.5;
+}
+
+/* --- 梦境日记 --- */
+.dream-journal {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(160,140,200,0.2);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.journal-cover {
+  font-size: 0.85rem;
+  color: #a098c8;
+  font-weight: 600;
+}
+
+.journal-letters {
+  display: flex;
+  gap: 8px;
+}
+
+.j-letter {
+  width: 36px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(160,140,200,0.08);
+  border: 2px dashed rgba(160,140,200,0.2);
+  border-radius: var(--radius-sm);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #7060a0;
+  transition: all 0.4s var(--ease-spring);
+}
+
+.j-letter.revealed {
+  border-style: solid;
+  border-color: #b8a8e8;
+  background: rgba(160,140,200,0.15);
+  color: #c8b8e8;
+  text-shadow: 0 0 8px rgba(180,150,220,0.4);
+  animation: letter-pop 0.4s var(--ease-spring);
+}
+
+.journal-count {
+  font-size: 0.75rem;
+  color: #7060a0;
+}
+
+/* --- 密码区 --- */
+.dream-code {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(160,140,200,0.2);
+}
+.dream-code .code-instruction { color: #a098c8; }
+.dream-code .code-digit {
+  background: rgba(160,140,200,0.08);
+  border-color: rgba(160,140,200,0.2);
+  color: #c8b8e8;
+}
+.dream-code .code-digit:focus {
+  border-color: #b8a8e8;
+  box-shadow: 0 0 0 4px rgba(160,140,200,0.12);
+  background: rgba(160,140,200,0.12);
+}
+.dream-code .code-submit {
+  background: linear-gradient(135deg, #7b68ae, #9678d0);
+}
+.dream-code .code-submit:hover {
+  background: linear-gradient(135deg, #6b58a0, #8668c0);
+  box-shadow: 0 6px 20px rgba(123,104,174,0.35);
+}
+
+/* --- 成功 --- */
+.dream-success-card {
+  background: #1e1a38;
+  border-color: #7b68ae;
+  color: #d0c8e8;
+}
+.dream-success-card .success-title { color: #b8a8e8; }
+.dream-success-card .success-answer { color: #b8a8e8; }
+.dream-success-card .success-message,
+.dream-success-card .success-detail { color: #a098c8; }
+.dream-success-card .success-flavor { color: #9080b0; }
+
+.dream-message {
+  margin: 16px 0;
+  padding: 14px 18px;
+  background: rgba(160,140,200,0.08);
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(160,140,200,0.2);
+}
+.dream-message p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  color: #b8a8e8;
+  line-height: 1.7;
+}
+.dream-message p:last-child {
+  font-size: 0.78rem;
+  color: #9080b0;
+}
+
+/* --- 响应式 --- */
+@media (max-width: 640px) {
+  .dream-space {
+    max-height: 320px;
+  }
+  .dream-fragment {
+    width: 44px;
+    height: 44px;
+  }
+  .fragment-icon { font-size: 1.1rem; }
+}
+
+@media (max-width: 380px) {
+  .dream-space {
+    max-height: 260px;
+  }
+  .dream-fragment {
+    width: 38px;
+    height: 38px;
+  }
+}
