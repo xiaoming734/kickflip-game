@@ -1,98 +1,81 @@
 /* ============================================
-   KickFlip 解密手账 — BGM 音乐播放器
-   使用方式：
-     在页面中引入本脚本，然后调用：
-     initBGM({ song: 'Mama Said', artist: 'KickFlip' })
-   音频文件放在 /assets/audio/ 目录下，
-   命名规则：歌曲名小写用连字符连接，如 mama-said.mp3
-   如果音频文件不存在，播放器按钮会显示为禁用状态。
+   KickFlip 解密手账 — BGM 八音盒播放器
+   使用 Web Audio API 生成简单旋律，无需音频文件
+   每首歌有不同的音符序列，像八音盒一样循环播放
    ============================================ */
 
-const BGM_CONFIG = {
-  // 是否自动播放（需要用户先与页面交互一次）
-  autoplay: false,
-  // 默认音量 0.0 ~ 1.0
-  volume: 0.35,
-  // 音频文件基础路径
-  audioBasePath: '../../assets/audio/',
+// 音符频率表 (Hz) — C4 到 C6
+const NOTES = {
+  'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23,
+  'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
+  'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46,
+  'G5': 783.99, 'A5': 880.00,
 };
 
-// 全局音频实例
-let bgmAudio = null;
+// 每首歌的旋律（音符名 + 持续时间秒）
+const MELODIES = {
+  'Mama Said': {
+    notes: ['C4','E4','G4','C5','G4','E4','C4','D4','E4','G4','E4','D4','C4'],
+    tempo: 0.35,
+    mood: 'warm',
+  },
+  'Warriors': {
+    notes: ['E4','G4','A4','C5','A4','G4','E4','D4','E4','G4','E4','D4'],
+    tempo: 0.28,
+    mood: 'strong',
+  },
+  'FREEZE': {
+    notes: ['E5','D5','E5','F5','E5','D5','C5','D5','E5','D5','C5','A4'],
+    tempo: 0.40,
+    mood: 'cool',
+  },
+  'My First Love Song': {
+    notes: ['C4','E4','G4','C5','E5','C5','G4','E4','G4','C5','G4','E4','C4'],
+    tempo: 0.38,
+    mood: 'romantic',
+  },
+  "Eye-Poppin'": {
+    notes: ['A4','C5','E5','G5','E5','C5','A4','G4','A4','C5','A4','G4'],
+    tempo: 0.25,
+    mood: 'edgy',
+  },
+  'See You on Tomorrow': {
+    notes: ['G4','C5','E5','D5','C5','G4','A4','C5','G4','E4','G4','C5'],
+    tempo: 0.42,
+    mood: 'hopeful',
+  },
+  'Secret Nightmare': {
+    notes: ['A4','E4','C5','D5','E5','C5','A4','E4','D5','C5','A4','G4'],
+    tempo: 0.45,
+    mood: 'mysterious',
+  },
+};
+
+// 默认旋律（未知歌曲时使用）
+const DEFAULT_MELODY = MELODIES['Mama Said'];
+
+let audioCtx = null;
+let isPlaying = false;
+let currentTimeout = null;
+let currentNoteIndex = 0;
+let currentMelody = null;
 let bgmPlayerEl = null;
+let gainNode = null;
+let userInteracted = false;
 
 /**
  * 初始化 BGM 播放器
- * @param {Object} options
- * @param {string} options.song - 歌曲名
- * @param {string} options.artist - 艺术家
- * @param {string} [options.audioSrc] - 自定义音频路径（可选）
- * @param {number} [options.volume] - 音量 0-1（可选，默认 0.35）
  */
 function initBGM(options = {}) {
-  const { song = '', artist = 'KickFlip', audioSrc, volume } = options;
+  const { song = 'Mama Said', artist = 'KickFlip' } = options;
 
-  // 构建音频文件路径
-  const src = audioSrc || buildAudioPath(song);
+  currentMelody = MELODIES[song] || DEFAULT_MELODY;
+  if (!currentMelody) currentMelody = DEFAULT_MELODY;
 
-  // 创建播放器 DOM
   bgmPlayerEl = createPlayerDOM(song, artist);
-
-  // 创建音频实例
-  bgmAudio = new Audio();
-  bgmAudio.src = src;
-  bgmAudio.volume = volume ?? BGM_CONFIG.volume;
-  bgmAudio.loop = true;
-  bgmAudio.preload = 'metadata';
-
-  // 监听音频错误（文件不存在等）
-  bgmAudio.addEventListener('error', () => {
-    console.warn(`BGM: 音频文件未找到 (${src})，播放器已禁用。请在 assets/audio/ 目录放置对应音频文件。`);
-    if (bgmPlayerEl) {
-      bgmPlayerEl.classList.add('bgm-disabled');
-      const toggle = bgmPlayerEl.querySelector('.bgm-toggle');
-      if (toggle) {
-        toggle.title = '音频文件未找到';
-        toggle.style.opacity = '0.4';
-        toggle.style.cursor = 'not-allowed';
-        toggle.onclick = null;
-      }
-      const tooltip = bgmPlayerEl.querySelector('.bgm-tooltip-song');
-      if (tooltip) {
-        tooltip.textContent = '🎵 未找到音频';
-      }
-    }
-  });
-
-  // 音频可以播放时
-  bgmAudio.addEventListener('canplay', () => {
-    if (bgmPlayerEl) {
-      const toggle = bgmPlayerEl.querySelector('.bgm-toggle');
-      if (toggle) {
-        toggle.title = `播放 ${song} - ${artist}`;
-      }
-    }
-  });
-
-  // 绑定事件
   bindPlayerEvents();
 }
 
-/**
- * 根据歌曲名构建音频文件路径
- */
-function buildAudioPath(songName) {
-  const slug = songName
-    .toLowerCase()
-    .replace(/['']/g, '')
-    .replace(/[^a-z0-9가-힯]+/g, '-')
-    .replace(/^-|-$/g, '');
-  return `${BGM_CONFIG.audioBasePath}${slug}.mp3`;
-}
-
-/**
- * 创建播放器 DOM
- */
 function createPlayerDOM(song, artist) {
   const player = document.createElement('div');
   player.className = 'bgm-player';
@@ -109,76 +92,137 @@ function createPlayerDOM(song, artist) {
   return player;
 }
 
-/**
- * 绑定播放器交互
- */
 function bindPlayerEvents() {
-  if (!bgmPlayerEl || !bgmAudio) return;
+  if (!bgmPlayerEl) return;
 
   const toggle = bgmPlayerEl.querySelector('.bgm-toggle');
   const icon = bgmPlayerEl.querySelector('.bgm-icon');
   if (!toggle || !icon) return;
 
-  // 首次用户交互后允许播放
-  let userInteracted = false;
-
-  const playBGM = () => {
-    if (!bgmAudio || bgmAudio.readyState === 0) return;
-
-    bgmAudio.play().then(() => {
-      toggle.classList.add('playing');
-      icon.textContent = '🎶';
-      toggle.title = '暂停音乐';
-    }).catch(err => {
-      console.log('BGM: 播放被浏览器阻止，等待用户交互。', err.message);
-    });
-  };
-
-  const pauseBGM = () => {
-    if (!bgmAudio) return;
-    bgmAudio.pause();
-    toggle.classList.remove('playing');
-    icon.textContent = '🎵';
-    toggle.title = '播放音乐';
-  };
-
-  // 点击切换
   toggle.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
+    userInteracted = true;
 
-    if (!bgmAudio || bgmAudio.error || bgmAudio.readyState === 0) return;
-
-    if (bgmAudio.paused) {
-      playBGM();
+    if (isPlaying) {
+      stopMelody();
     } else {
-      pauseBGM();
+      startMelody();
     }
   });
 
-  // 全局首次交互后自动播放（如果设置了 autoplay）
-  if (BGM_CONFIG.autoplay) {
-    const autoPlayHandler = () => {
-      if (!userInteracted && bgmAudio && bgmAudio.paused && bgmAudio.readyState > 0) {
-        userInteracted = true;
-        playBGM();
-        document.removeEventListener('click', autoPlayHandler);
-        document.removeEventListener('touchstart', autoPlayHandler);
-        document.removeEventListener('keydown', autoPlayHandler);
-      }
-    };
-    document.addEventListener('click', autoPlayHandler);
-    document.addEventListener('touchstart', autoPlayHandler);
-    document.addEventListener('keydown', autoPlayHandler);
+  // 任何页面点击都标记为用户已交互（解除音频限制）
+  document.addEventListener('click', () => { userInteracted = true; }, { once: true });
+  document.addEventListener('touchstart', () => { userInteracted = true; }, { once: true });
+}
+
+// --- 启动音频上下文 ---
+function ensureAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = audioCtx.createGain();
+    gainNode.connect(audioCtx.destination);
+    gainNode.gain.value = 0.15; // 轻柔音量
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
   }
 }
 
-/**
- * 设置音量
- */
-function setBGMVolume(vol) {
-  if (bgmAudio) {
-    bgmAudio.volume = Math.max(0, Math.min(1, vol));
+// --- 播放旋律 ---
+function startMelody() {
+  if (!userInteracted) {
+    // 还没交互，尝试播放但可能被阻止
+    console.log('BGM: 等待用户交互...');
+  }
+
+  ensureAudioContext();
+  if (!audioCtx || !gainNode) return;
+
+  isPlaying = true;
+  currentNoteIndex = 0;
+
+  updateUI(true);
+  playNextNote();
+}
+
+function playNextNote() {
+  if (!isPlaying || !currentMelody) return;
+
+  const notes = currentMelody.notes;
+  if (currentNoteIndex >= notes.length) {
+    currentNoteIndex = 0;
+  }
+
+  const noteName = notes[currentNoteIndex];
+  const freq = NOTES[noteName];
+  const duration = currentMelody.tempo;
+
+  if (freq && audioCtx && gainNode) {
+    // 创建振荡器
+    const osc = audioCtx.createOscillator();
+    const noteGain = audioCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+
+    // 柔和的音量包络（ADSR 简化版）
+    const now = audioCtx.currentTime;
+    noteGain.gain.setValueAtTime(0, now);
+    noteGain.gain.linearRampToValueAtTime(0.7, now + 0.05);  // attack
+    noteGain.gain.linearRampToValueAtTime(0.4, now + duration * 0.7); // sustain
+    noteGain.gain.linearRampToValueAtTime(0, now + duration * 0.95); // release
+
+    osc.connect(noteGain);
+    noteGain.connect(gainNode);
+
+    osc.start(now);
+    osc.stop(now + duration);
+
+    // 添加泛音（让声音更丰富）
+    const harmonic = audioCtx.createOscillator();
+    const harmonicGain = audioCtx.createGain();
+    harmonic.type = 'sine';
+    harmonic.frequency.value = freq * 2; // 高八度泛音
+    harmonicGain.gain.setValueAtTime(0, now);
+    harmonicGain.gain.linearRampToValueAtTime(0.15, now + 0.03);
+    harmonicGain.gain.linearRampToValueAtTime(0, now + duration * 0.9);
+    harmonic.connect(harmonicGain);
+    harmonicGain.connect(gainNode);
+    harmonic.start(now);
+    harmonic.stop(now + duration);
+  }
+
+  currentNoteIndex++;
+
+  // 下一音符
+  const gap = currentMelody.tempo * 1000;
+  currentTimeout = setTimeout(playNextNote, gap);
+}
+
+function stopMelody() {
+  isPlaying = false;
+  if (currentTimeout) {
+    clearTimeout(currentTimeout);
+    currentTimeout = null;
+  }
+  updateUI(false);
+}
+
+function updateUI(playing) {
+  if (!bgmPlayerEl) return;
+  const toggle = bgmPlayerEl.querySelector('.bgm-toggle');
+  const icon = bgmPlayerEl.querySelector('.bgm-icon');
+  if (!toggle || !icon) return;
+
+  if (playing) {
+    toggle.classList.add('playing');
+    icon.textContent = '🎶';
+    toggle.title = '暂停音乐';
+  } else {
+    toggle.classList.remove('playing');
+    icon.textContent = '🎵';
+    toggle.title = '播放音乐';
   }
 }
 
@@ -186,10 +230,11 @@ function setBGMVolume(vol) {
  * 销毁播放器
  */
 function destroyBGM() {
-  if (bgmAudio) {
-    bgmAudio.pause();
-    bgmAudio.src = '';
-    bgmAudio = null;
+  stopMelody();
+  if (audioCtx) {
+    audioCtx.close().catch(() => {});
+    audioCtx = null;
+    gainNode = null;
   }
   if (bgmPlayerEl) {
     bgmPlayerEl.remove();
@@ -199,5 +244,4 @@ function destroyBGM() {
 
 // 暴露 API
 window.initBGM = initBGM;
-window.setBGMVolume = setBGMVolume;
 window.destroyBGM = destroyBGM;
